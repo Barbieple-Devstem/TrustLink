@@ -8,7 +8,11 @@
     "dev": "ts-node src/index.ts",
     "test": "jest",
     "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate deploy"
+    "db:migrate": "prisma migrate deploy",
+    "load-test": "k6 run load-test.k6.js",
+    "load-test:light": "VUS=10 DURATION=1m k6 run load-test.k6.js",
+    "load-test:medium": "VUS=50 DURATION=5m k6 run load-test.k6.js",
+    "load-test:heavy": "VUS=200 DURATION=10m k6 run load-test.k6.js"
   },
   "jest": {
     "preset": "ts-jest",
